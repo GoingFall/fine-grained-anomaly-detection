@@ -1,0 +1,59 @@
+# 细粒度异常检测模块默认配置
+# 环境变量占位符：password 等可使用 ${NEO4J_PASSWORD}，加载时替换
+
+detection:
+  enabled_types:
+    - semantic_contradiction
+    - logical_inconsistency
+    - cross_modal_conflict
+  confidence_threshold: 0.6
+  timeout_seconds: 30
+
+models:
+  biomistral:
+    path: "models/BioMistral-7B"
+    quantization: "int8"   # int8 | fp16 | fp32
+    device: "cuda"
+  faprompt:
+    enabled: true
+    model_path: "models/FAPrompt"
+
+rag:
+  milvus:
+    host: "localhost"
+    port: 19530
+    collection: "medical_documents"
+  top_k: 3
+  min_relevance: 0.5
+
+knowledge_graph:
+  neo4j:
+    uri: "bolt://localhost:7687"
+    user: "neo4j"
+    password: "${NEO4J_PASSWORD}"
+  max_depth: 3
+  max_nodes: 100
+  query_timeout: 5
+
+agent:
+  anomaly_skill:
+    trigger_keywords:
+      - "异常"
+      - "矛盾"
+      - "不一致"
+      - "冲突"
+  hallucination_skill:
+    trigger_keywords:
+      - "幻觉"
+      - "虚构"
+      - "不真实"
+
+privacy:
+  enable_pii_removal: true
+  encrypt_storage: true
+  log_sensitive_info: false
+
+performance:
+  batch_size: 10
+  enable_cache: true
+  log_metrics: true
